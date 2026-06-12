@@ -3,10 +3,9 @@ from concurrent.futures import ThreadPoolExecutor
 import argparse
 import sys
 
-# Configuration
-OUTPUT_FILE = "wp_sites.txt"   # Default output file name
-TIMEOUT = 5                    # Seconds to wait for a response
-THREADS = 10                   # Number of concurrent checks
+OUTPUT_FILE = "wp_sites.txt"   
+TIMEOUT = 5                  
+THREADS = 10                   
 
 def check_wordpress(url):
     """
@@ -33,11 +32,9 @@ def check_wordpress(url):
     return None
 
 def main():
-    # 1. Setup Argument Parsing
     parser = argparse.ArgumentParser(description="Check a list of URLs for WordPress.")
     parser.add_argument("file_path", help="Path to the text file containing URLs")
     
-    # If no arguments are provided, print help and exit
     if len(sys.argv) == 1:
         parser.print_help(sys.stderr)
         sys.exit(1)
@@ -65,7 +62,6 @@ def main():
     
     found_wp_sites = []
 
-    # Use ThreadPoolExecutor for multithreading
     with ThreadPoolExecutor(max_workers=THREADS) as executor:
         results = executor.map(check_wordpress, urls)
 
@@ -74,7 +70,6 @@ def main():
                 found_wp_sites.append(result)
                 print(f"[+] WordPress Found: {result}")
 
-    # Save results
     if found_wp_sites:
         with open(OUTPUT_FILE, 'w') as f:
             for site in found_wp_sites:
